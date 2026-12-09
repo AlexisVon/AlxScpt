@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(AlxScpt VERSION 2.1.2 LANGUAGES C CXX)
+project(AlxScpt VERSION 2.1.3 LANGUAGES C CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "AlxScpt requires a 64-bit platform.")

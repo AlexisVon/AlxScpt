@@ -436,13 +436,13 @@ namespace alx {
 
         bool res_mng::load_module_link(const std::string& _path, link_resource* _res,
                                        script_exception& _err) {
+            // entry points stay unvalidated here: the instance layer null-tests each before calling
 #if ALEXISLIB_STATIC
             (void) _res;
             fire(&on_csys, std::string("link error: disabled in static build: ") + _path);
             _err = {error_type::LinkError, std::string("Cannot link: disabled in static build: ") + _path};
             return false;
 #else
-            // entry points stay unvalidated here: the instance layer null-tests each before calling
 #    if defined(__linux__)
             void* h = dlopen(_path.c_str(), RTLD_NOW);
             if (!h) {
