@@ -84,7 +84,7 @@ Only `include/` is added to your target's include path.
 
 ## Verification
 
-Backed by the upstream `AlxLib v2.1.3` verification matrix:
+Backed by the upstream `AlxLib v2.1.4` verification matrix:
 
 - **C++11–C++23 compilation**: 48/48 translation units pass under `-std=c++11`, `-std=c++14`, `-std=c++17`, `-std=c++20`.
 - **GTest matrix (24/24 PASS on Linux + Windows MSVC)**:
