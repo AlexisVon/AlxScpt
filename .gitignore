@@ -1,0 +1,24 @@
+# Build directories
+build/
+build-*/
+out/
+.cache/
+.vscode/
+.vs/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.pdb
+.DS_Store
+Thumbs.db
+
+# Local-only tooling
+/AGENTS.md
+/CLAUDE.md
+/scripts/
