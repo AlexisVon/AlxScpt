@@ -95,11 +95,18 @@ Backed by the upstream `AlxLib v2.1.2` verification matrix:
 
 ---
 
-## Ecosystem
+## The stack
 
-- **[AlxRun](https://github.com/AlexisVon/AlxRun)**: single-binary MCP micro-code sandbox for AI agents built on this engine.
-- **[AScript](https://github.com/AlexisVon/AScript)**: Qt6 desktop IDE & debugger for AScript (OpenCV vision, industrial PLC plugins via Mode B shared `alxbase`).
-- **[AlxLib](https://github.com/AlexisVon/AlxLib)**: upstream C++ foundation library from which `AlxScpt` is synced unidirectionally.
+Four repositories, one engine:
+
+| Repository | Role |
+|---|---|
+| **[AlxLib](https://github.com/AlexisVon/AlxLib)** | Foundation library — base types, crypto, compression, networking, SQLite; the upstream source everything else is built from. |
+| **[AlxScpt](https://github.com/AlexisVon/AlxScpt)** | Standalone zero-external-dependency C++11+ engine extracted from AlxLib: one `ascript.h`, embedded LZ4, `.axp` bytecode with AES-256-GCM. |
+| **[AlxRun](https://github.com/AlexisVon/AlxRun)** | Compile-time closed MCP sandbox for AI agents, built on AlxScpt — no shell, no network, no subprocesses. |
+| **[AScript](https://github.com/AlexisVon/AScript)** | Qt6 IDE and debugger for the same language — machine vision (OpenCV) and industrial PLC (CIP/EtherNet-IP). |
+
+AlxScpt is synced unidirectionally from AlxLib; the engine and value containers are fixed upstream.
 
 ## License
 
