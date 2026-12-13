@@ -84,15 +84,14 @@ Only `include/` is added to your target's include path.
 
 ## Verification
 
-Backed by the upstream `AlxLib v2.1.4` verification matrix:
+Backed by the upstream `AlxLib v2.2.0` verification matrix:
 
 - **C++11–C++23 compilation**: 48/48 translation units pass under `-std=c++11`, `-std=c++14`, `-std=c++17`, `-std=c++20`.
 - **GTest matrix (24/24 PASS on Linux + Windows MSVC)**:
   - Clang 18.1 (`-O0`..`-O3` × `C++17`/`20`/`23`), GCC 13.3 (`-O0`/`-O1` × `C++17`/`20`/`23`), GCC 16.2 (`-O2`/`-O3` × `C++17`/`20`/`23`), and MSVC `19.52.37029` x64 (VS 2026 / Windows SDK `10.0.26100.0`).
-  - Covers `alxscpt_test` (1,255 cases) and `alxbase_test` (562 cases), including exception unwinding across VM frames and `variant`/`anyptr` lifetimes.
-- **Coverage-guided Fuzzing (ASan + UBSan)**: 13.94M+ executions across source and `.axp` bytecode decode/exec targets with 0 crashes.
-- **3-way Differential Replay**: 10,236 corpus units (`corpus-scpt` + `corpus-product` + `seeds`) replayed across `v2.1.1 C++17 -O3`, `v2.1.2 C++17 -O3`, and `v2.1.2 C++11 -O3` — 0 crashes, 0 diffs.
-- **Static vs. shared differential (`v2.1.3`)**: the same 10,236 units replayed against shared and static `AlxLib v2.1.3` engine builds — 3 units differed, all `link` statements refused with `disabled in static build`; 0 other behavioral differences.
+  - Covers `alxscpt_test` (1,278 cases) and `alxbase_test` (562 cases), including reference parameters (`&x`), `fwrap::ref()`, exception unwinding across VM frames, and `variant`/`anyptr` lifetimes.
+- **Coverage-guided Fuzzing (ASan + UBSan)**: 16.6M+ cumulative executions across source and `.axp` bytecode decode/exec targets (9,731 merged corpus units + 283 seeds, converged at +0.21% growth) with 0 crashes.
+- **Differential Replay**: 9,960 corpus units replayed across `v2.1.4` and `v2.2.0` (`exec` + `compile+exec`, ASan + UBSan + LSan) — 0 crashes, 0 memory errors, 0 regression diffs.
 
 ---
 
